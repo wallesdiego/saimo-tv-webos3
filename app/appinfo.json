@@ -1,0 +1,16 @@
+{
+  "id": "br.com.saimo.tv.webos3",
+  "version": "3.5.11",
+  "vendor": "Saimo",
+  "type": "web",
+  "main": "index.html",
+  "title": "Saimo TV 3.5.11 (webOS 3.5)",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "iconColor": "#e8eaef",
+  "splashBackground": "splash.png",
+  "bgColor": "#0a0a0a",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "uiRevision": 2
+}

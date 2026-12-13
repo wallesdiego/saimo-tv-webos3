@@ -1,0 +1,15 @@
+{
+  "name": "saimo-tv-webos3",
+  "version": "3.5.11",
+  "private": true,
+  "description": "Saimo TV 3.5.11 otimizado e corrigido para TVs LG com webOS 3.x (Chromium 38)",
+  "scripts": {
+    "build": "bash build.sh",
+    "verificar": "node tools/verificar-es5.js app/saimo-tv.js app/polyfills.js"
+  },
+  "devDependencies": {
+    "acorn": "^8.14.0",
+    "acorn-walk": "^8.3.4",
+    "esbuild": "0.28.2"
+  }
+}
