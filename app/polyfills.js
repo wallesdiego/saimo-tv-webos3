@@ -76,6 +76,8 @@
       window.__saimoEscalaTela = k;
       try { document.documentElement.style.zoom = String(k); } catch (e) {}
     };
+    // pacote FHD (resolution 1280x720 no appinfo.json): escala fixa definida no index.html
+    if (window.__saimoEscalaFixa > 0) { aplicar(window.__saimoEscalaFixa); return; }
     try {
       var forcada = parseFloat(localStorage.getItem("saimo_escala_tela"));
       if (forcada > 0) { aplicar(forcada); return; }

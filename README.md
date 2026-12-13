@@ -6,7 +6,11 @@ Fork não oficial, mantido para uso próprio. O app e o conteúdo são do Saimo 
 
 ## Instalação
 
-1. Baixe o `.ipk` em [`releases/`](releases/).
+1. Baixe o `.ipk` certo para a sua TV, em [`releases/`](releases/):
+   - `br.com.saimo.tv.webos3_3.5.11_all.ipk`: para TVs **4K/UHD**, como a UJ6300. A interface fica em 1920×1080.
+   - `br.com.saimo.tv.webos3_3.5.11_fhd_all.ipk`: para TVs **Full HD**, como a LJ5500. O app declara 1280×720, a TV amplia para a tela toda e a interface abre reduzida a 2/3.
+
+   Os dois usam o mesmo ID, então um substitui o outro.
 2. Com a TV em modo desenvolvedor, rode:
    ```
    ares-install --device tv br.com.saimo.tv.webos3_3.5.11_all.ipk
@@ -32,7 +36,7 @@ Fork não oficial, mantido para uso próprio. O app e o conteúdo são do Saimo 
 - **Ao vivo:** mostra 5 canais por vez, em vez de 3.
 
 ### Defeitos corrigidos
-- **TVs Full HD (ex.: LJ5500):** a interface aparecia cortada em 2/3. Esses modelos só exibem 1280×720 da tela gráfica, mas a janela informa 1920×1080. O app agora pergunta ao sistema se o modelo é UHD e, se não for, reduz tudo para 2/3. Para forçar a escala, use `localStorage.saimo_escala_tela` = `0.6667` ou `1`.
+- **TVs Full HD (ex.: LJ5500):** a interface aparecia cortada em 2/3, porque esses modelos dão ao app uma janela de 1280×720. A correção é o pacote `_fhd`, que declara `resolution: 1280x720` (assim a TV amplia para a tela toda) e reduz a interface a 2/3. O pacote normal também detecta TVs Full HD e reduz a interface, mas nelas ela fica no canto da tela, sem ocupar tudo. Para forçar a escala, use `localStorage.saimo_escala_tela` = `0.6667` ou `1`.
 - **Página do filme:** sinopse, elenco, fontes e código IMDb não carregavam. `NodeList` e `HTMLCollection` não são iteráveis no Chromium 38.
 - **"Iniciar no último canal":** voltava sempre para a Band. A lista guardada tinha só 100 canais, e a preferência era sobrescrita.
 - **Legendas:**
@@ -49,7 +53,7 @@ Fork não oficial, mantido para uso próprio. O app e o conteúdo são do Saimo 
 | `app/` | App pronto, o que vai dentro do `.ipk` |
 | `original/` | `saimo-tv.js`, `polyfills.js` e fontes originais da 3.5.11 |
 | `patches/` | Correções aplicadas em ordem sobre `original/saimo-tv.js` (scripts Python, cada um com comentários) |
-| `tools/` | Empacotador `.ipk`, verificador de compatibilidade com o Chromium 38 e redutor de fontes |
+| `tools/` | Empacotador `.ipk`, gerador do pacote Full HD, verificador de compatibilidade com o Chromium 38 e redutor de fontes |
 | `releases/` | `.ipk` pronto para instalar |
 
 O `app/polyfills.js` foi editado diretamente. As mudanças estão marcadas com `[otimizado]`, `[corrigido]` e `[desempenho]`.
@@ -58,7 +62,7 @@ O `app/polyfills.js` foi editado diretamente. As mudanças estão marcadas com `
 
 ```
 npm install
-bash build.sh        # aplica patches/, compacta, verifica e gera dist/*.ipk
+bash build.sh        # aplica patches/, compacta, verifica e gera dist/*_all.ipk e dist/*_fhd_all.ipk
 ```
 
 `build.sh` reproduz exatamente o `app/saimo-tv.js` deste repositório. Ele também gera `dist/saimo-tv.legivel.js`, a versão legível, para consulta.
