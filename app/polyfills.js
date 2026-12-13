@@ -65,6 +65,47 @@
     };
   }
 
+  // 3a. [corrigido] TVs LG Full HD (ex.: 32/43LJ5500) só exibem 1280x720 da tela gráfica,
+  //     mas a janela continua dizendo 1920x1080 — a interface aparecia cortada em 2/3.
+  //     Aqui descobrimos se o modelo é Full HD e, se for, reduzimos tudo para 2/3 (1920 → 1280).
+  //     Nas TVs UHD (ex.: UJ6300) nada muda. Para forçar: localStorage "saimo_escala_tela" = "0.6667" ou "1".
+  (function () {
+    if (typeof window === "undefined" || typeof document === "undefined") return;
+    var aplicar = function (k) {
+      if (!(k > 0)) return;
+      window.__saimoEscalaTela = k;
+      try { document.documentElement.style.zoom = String(k); } catch (e) {}
+    };
+    try {
+      var forcada = parseFloat(localStorage.getItem("saimo_escala_tela"));
+      if (forcada > 0) { aplicar(forcada); return; }
+    } catch (e) {}
+    var decidido = false;
+    var decidir = function (fullHd) {
+      if (decidido) return;
+      decidido = true;
+      if (fullHd) aplicar(0.6667);
+    };
+    // 1) o navegador já informa uma tela gráfica pequena
+    try {
+      if (window.screen && screen.width > 0 && screen.width <= 1280) { decidir(true); return; }
+    } catch (e) {}
+    // 2) pergunta ao sistema da TV (mesma consulta que a biblioteca oficial webOSTV.js usa)
+    try {
+      if (typeof PalmServiceBridge !== "undefined") {
+        var ponte = new PalmServiceBridge();
+        ponte.onservicecallback = function (msg) {
+          try {
+            var r = typeof msg === "string" ? JSON.parse(msg) : msg;
+            if (r && r.UHD !== undefined) decidir(String(r.UHD) !== "true");
+          } catch (e) {}
+        };
+        ponte.call("luna://com.webos.service.tv.systemproperty/getSystemInfo", JSON.stringify({ keys: ["UHD", "modelName"] }));
+        window.__saimoPonteTela = ponte; // mantém a ponte viva até a resposta chegar
+      }
+    } catch (e) {}
+  })();
+
   // 3b. [desempenho] esconde os fundos em tela cheia (topo das telas e página do filme)
   if (typeof document !== "undefined") {
     var stBg = document.createElement("style");

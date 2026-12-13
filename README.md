@@ -1,6 +1,6 @@
 # Saimo TV 3.5.11 para webOS 3 (fork otimizado)
 
-Versão do **Saimo TV 3.5.11** (pacote `br.com.saimo.tv.webos3`) ajustada para TVs LG antigas com **webOS 3.x**, cujo navegador interno é um Chromium 38. Testada numa LG UJ6300 (webOS 3.5).
+Versão do **Saimo TV 3.5.11** (pacote `br.com.saimo.tv.webos3`) ajustada para TVs LG antigas com **webOS 3.x**, cujo navegador interno é um Chromium 38. Testada numa LG UJ6300 (webOS 3.5, UHD). Também ajustada para os modelos Full HD da mesma geração, como a LJ5500.
 
 Fork não oficial, mantido para uso próprio. O app e o conteúdo são do Saimo TV.
 
@@ -32,6 +32,7 @@ Fork não oficial, mantido para uso próprio. O app e o conteúdo são do Saimo 
 - **Ao vivo:** mostra 5 canais por vez, em vez de 3.
 
 ### Defeitos corrigidos
+- **TVs Full HD (ex.: LJ5500):** a interface aparecia cortada em 2/3. Esses modelos só exibem 1280×720 da tela gráfica, mas a janela informa 1920×1080. O app agora pergunta ao sistema se o modelo é UHD e, se não for, reduz tudo para 2/3. Para forçar a escala, use `localStorage.saimo_escala_tela` = `0.6667` ou `1`.
 - **Página do filme:** sinopse, elenco, fontes e código IMDb não carregavam. `NodeList` e `HTMLCollection` não são iteráveis no Chromium 38.
 - **"Iniciar no último canal":** voltava sempre para a Band. A lista guardada tinha só 100 canais, e a preferência era sobrescrita.
 - **Legendas:**
