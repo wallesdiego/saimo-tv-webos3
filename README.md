@@ -45,6 +45,7 @@ Fork não oficial, mantido para uso próprio. O app e o conteúdo são do Saimo 
   - agora o português aparece primeiro;
   - as falhas viram avisos com o motivo.
 - **Sinopse indisponível:** mostra o motivo, em vez de "Carregando" para sempre.
+- **Aviso de atualização desligado:** o app não consulta mais as versões oficiais no GitHub do Saimo TV e não mostra o aviso "Saimo TV x.y.z disponível", que não se aplica a este fork.
 
 ## Estrutura
 
