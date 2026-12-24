@@ -964,3 +964,28 @@
   h.textContent = ".tv-screen > .tv-screen-scroll.com-hero { position: absolute !important; top: 430px !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: auto !important; height: auto !important; padding-top: 0 !important; -webkit-clip-path: none !important; }";
   document.head.appendChild(h);
 })(window);
+
+/* Usado por melhorias.py: aviso quando uma legenda não carrega. */
+(function () {
+  "use strict";
+  // Aviso de legenda no TOPO da tela, acima da barra do player (que cobre a área da legenda).
+  var avisoLegEl = null, avisoLegT = null;
+  window.__saimoAvisoLegenda = function (tela, msg, ok) {
+    if (ok) return; // sucesso: silencioso (a própria legenda aparecendo já confirma)
+    try {
+      if (!avisoLegEl) {
+        avisoLegEl = document.createElement("div");
+        avisoLegEl.id = "saimo-aviso-legenda";
+        avisoLegEl.style.cssText = "position:fixed;top:40px;left:50%;width:1500px;margin-left:-750px;padding:22px 32px;" +
+          "border-radius:14px;font-size:30px;line-height:1.3;font-weight:700;text-align:center;color:#fff;" +
+          "z-index:99999;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.6);display:none";
+        document.body.appendChild(avisoLegEl);
+      }
+      avisoLegEl.style.background = ok ? "rgba(0,120,90,.95)" : "rgba(170,30,30,.95)";
+      avisoLegEl.textContent = msg;
+      avisoLegEl.style.display = "block";
+      clearTimeout(avisoLegT);
+      avisoLegT = setTimeout(function () { avisoLegEl.style.display = "none"; }, ok ? 8000 : 10000);
+    } catch (e) {}
+  };
+})();

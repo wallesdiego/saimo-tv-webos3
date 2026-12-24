@@ -1,0 +1,15 @@
+[
+ {
+  "js": "var n=[].slice.call(document.querySelectorAll('body *')).filter(function(x){return x.textContent.trim()==='Entrar sem login'&&x.getClientRects().length});if(n.length)n[n.length-1].click()",
+  "t": 12000,
+  "shot": "13-direto"
+ },
+ {
+  "js": "console.log((localStorage.getItem('saimo_tv_ultimo_canal')==='Canal 140'&&document.body.innerText.indexOf('Canal 140')>=0)?'OK abre direto no ultimo canal':'FALHA abre direto no ultimo canal')",
+  "t": 300
+ },
+ {
+  "js": "console.log('FIM DO TESTE')",
+  "t": 300
+ }
+]

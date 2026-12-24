@@ -1,0 +1,114 @@
+[
+ {
+  "t": 5000
+ },
+ {
+  "js": "var n=[].slice.call(document.querySelectorAll('body *')).filter(function(x){return x.textContent.trim()==='Entrar sem login'&&x.getClientRects().length});var x=n[n.length-1];if(x)x.click();else console.log('FALHA nao achei Entrar sem login')",
+  "t": 2500
+ },
+ {
+  "js": "var n=[].slice.call(document.querySelectorAll('body *')).filter(function(x){return x.textContent.trim()==='Ao vivo'&&x.getClientRects().length});var x=n[n.length-1];if(x)x.click();else console.log('FALHA nao achei Ao vivo')",
+  "t": 2500
+ },
+ {
+  "t": 2500
+ },
+ {
+  "js": "console.log((localStorage.getItem('saimo_tv_ultimo_canal')==='Canal 140')?'OK ultimo canal':'FALHA ultimo canal')",
+  "t": 300
+ },
+ {
+  "js": "",
+  "t": 300,
+  "shot": "7-ultimo-canal"
+ },
+ {
+  "js": "console.log((document.body.innerText.indexOf('Canal 140')>=0)?'OK canal 140 na tela':'FALHA canal 140 na tela')",
+  "t": 300
+ },
+ {
+  "js": "if(!document.querySelector('.tv-canal')||!document.querySelector('.tv-canal').getClientRects().length){var e=document.createEvent('Event');e.initEvent('keydown',true,true);e.keyCode=37;document.body.dispatchEvent(e)}",
+  "t": 1500,
+  "shot": "8-cinco-canais"
+ },
+ {
+  "js": "console.log((document.querySelectorAll('.tv-canal').length===5)?'OK 5 canais por vez':'FALHA 5 canais por vez')",
+  "t": 300
+ },
+ {
+  "js": "var n=[].slice.call(document.querySelectorAll('body *')).filter(function(x){return x.textContent.trim()==='On Demand'&&x.getClientRects().length});var x=n[n.length-1];if(x)x.click();else console.log('FALHA nao achei On Demand')",
+  "t": 2500
+ },
+ {
+  "t": 2000
+ },
+ {
+  "key": 40,
+  "t": 600
+ },
+ {
+  "key": 40,
+  "t": 600
+ },
+ {
+  "key": 40,
+  "t": 600
+ },
+ {
+  "key": 40,
+  "t": 600
+ },
+ {
+  "key": 13,
+  "t": 5000
+ },
+ {
+  "js": "var n=[].slice.call(document.querySelectorAll('body *')).filter(function(x){return x.textContent.trim()==='Assistir'&&x.getClientRects().length});var x=n[n.length-1];if(x)x.click();else console.log('FALHA nao achei Assistir')",
+  "t": 2500
+ },
+ {
+  "t": 5000,
+  "shot": "9-player"
+ },
+ {
+  "js": "console.log((document.getElementById('tv-video').currentTime>1)?'OK filme tocando':'FALHA filme tocando')",
+  "t": 300
+ },
+ {
+  "js": "document.getElementById('osd-btn-sub').click()",
+  "t": 1500,
+  "shot": "10-menu-legenda"
+ },
+ {
+  "js": "var n=[].slice.call(document.querySelectorAll('body *')).filter(function(x){return x.textContent.trim()==='Português (Brasil)'&&x.getClientRects().length});var x=n[n.length-1];if(x)x.click();else console.log('FALHA nao achei Português (Brasil)')",
+  "t": 2500
+ },
+ {
+  "t": 1500,
+  "shot": "11-legenda"
+ },
+ {
+  "js": "console.log(((function(){var s=[].slice.call(document.querySelectorAll('span')).filter(function(x){return x.textContent.indexOf('LEGENDA DE TESTE: ação, coração')===0})[0];if(!s||!s.getClientRects().length)return false;var p=s.parentNode;return p.parentNode===document.body&&getComputedStyle(p).visibility==='visible'})())?'OK legenda na tela':'FALHA legenda na tela')",
+  "t": 300
+ },
+ {
+  "js": "document.getElementById('osd-btn-sub').click()",
+  "t": 1200
+ },
+ {
+  "js": "var n=[].slice.call(document.querySelectorAll('body *')).filter(function(x){return x.textContent.trim()==='Inglês'&&x.getClientRects().length});var x=n[n.length-1];if(x)x.click();else console.log('FALHA nao achei Inglês')",
+  "t": 2500
+ },
+ {
+  "t": 600,
+  "shot": "12-legenda-falha"
+ },
+ {
+  "js": "console.log(((document.getElementById('saimo-aviso-legenda')||{}).textContent==='A legenda não carregou (HTTP 404)')?'OK aviso de legenda com falha':'FALHA aviso de legenda com falha')",
+  "t": 300
+ },
+ {
+  "js": "console.log('FIM DO TESTE')",
+  "t": 300
+ }
+]
