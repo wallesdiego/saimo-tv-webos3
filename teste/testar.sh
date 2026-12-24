@@ -5,7 +5,7 @@
 set -uo pipefail
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 [ $# -ge 1 ] || { echo "Uso: $0 pacote.ipk [capturas]"; exit 2; }
-IPK="$(realpath "$1")"; OUT="$(realpath -m "${2:-$AQUI/../../dist/capturas}")"; mkdir -p "$OUT"; rm -f "$OUT"/t-*.png
+IPK="$(realpath "$1")"; OUT="$(realpath -m "${2:-$AQUI/../dist/capturas}")"; mkdir -p "$OUT"; rm -f "$OUT"/t-*.png
 CX="$HOME/.cache/saimo-c38"; NAV="$CX/atom"
 falta=(); for c in xvfb-run ffmpeg gcc ar unzip nm; do command -v $c >/dev/null || falta+=($c); done
 ldconfig -p | grep -q libgtk-x11-2.0.so.0 || falta+=(gtk2)

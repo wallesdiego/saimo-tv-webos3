@@ -4,7 +4,7 @@
 #   2. SaimoTV-LG-webOS3.ipk (do autor, para LG antiga): compara com webos3.md5 e testa como veio.
 # Uso: verificar-novidade.sh [pasta]     Saída: 10 = nada novo; 0 = novidade sem problemas; 1 = houve problema.
 set -uo pipefail
-AQUI="$(cd "$(dirname "$0")" && pwd)"; DEST="$(realpath -m "${1:-$AQUI/../dist}")"; mkdir -p "$DEST"
+AQUI="$(cd "$(dirname "$0")" && pwd)"; DEST="$(realpath -m "${1:-$AQUI/dist}")"; mkdir -p "$DEST"
 REPO=https://github.com/SaimoTV/saimo-downloads
 novo=0; ruim=0
 
