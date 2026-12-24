@@ -69,3 +69,7 @@ bash build.sh        # aplica patches/, compacta, verifica e gera dist/*_all.ipk
 `build.sh` reproduz exatamente o `app/saimo-tv.js` deste repositório. Ele também gera `dist/saimo-tv.legivel.js`, a versão legível, para consulta.
 
 Antes de publicar qualquer mudança, rode `npm run verificar`. Funções declaradas dentro de `if` e chaves repetidas em objetos passam no Chrome atual, mas quebram o app inteiro na TV.
+
+## App oficial 3.12.0 no webOS 3.5
+
+A pasta [`oficial-3.12/`](oficial-3.12/) tem a camada de compatibilidade e o script que fazem o app oficial 3.12.0 abrir no webOS 3.5.
