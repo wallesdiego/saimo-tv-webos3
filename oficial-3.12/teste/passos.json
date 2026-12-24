@@ -1,0 +1,95 @@
+[
+ {
+  "t": 5000
+ },
+ {
+  "js": "console.log((document.body.innerText.indexOf('Entrar sem login')>=0)?'OK app abriu':'FALHA app abriu')",
+  "t": 300
+ },
+ {
+  "js": "var n=[].slice.call(document.querySelectorAll('body *')).filter(function(x){return x.textContent.trim()==='Entrar sem login'&&x.getClientRects().length});var x=n[n.length-1];if(x)x.click();else console.log('FALHA nao achei Entrar sem login')",
+  "t": 2500
+ },
+ {
+  "t": 1500,
+  "shot": "1-inicio"
+ },
+ {
+  "js": "console.log((document.body.innerText.indexOf('Ao vivo agora')>=0)?'OK inicio':'FALHA inicio')",
+  "t": 300
+ },
+ {
+  "js": "var n=[].slice.call(document.querySelectorAll('body *')).filter(function(x){return x.textContent.trim()==='On Demand'&&x.getClientRects().length});var x=n[n.length-1];if(x)x.click();else console.log('FALHA nao achei On Demand')",
+  "t": 2500
+ },
+ {
+  "t": 2500,
+  "shot": "2-ondemand"
+ },
+ {
+  "js": "console.log((document.querySelectorAll('.tv-card').length>10)?'OK on demand':'FALHA on demand')",
+  "t": 300
+ },
+ {
+  "key": 40,
+  "t": 600
+ },
+ {
+  "key": 40,
+  "t": 600
+ },
+ {
+  "key": 40,
+  "t": 600
+ },
+ {
+  "key": 40,
+  "t": 600
+ },
+ {
+  "t": 1000,
+  "shot": "3-ondemand-baixo"
+ },
+ {
+  "key": 13,
+  "t": 5000,
+  "shot": "4-ficha"
+ },
+ {
+  "js": "console.log((document.body.innerText.indexOf('SINOPSE OK')>=0)?'OK sinopse':'FALHA sinopse')",
+  "t": 300
+ },
+ {
+  "key": 461,
+  "t": 2000
+ },
+ {
+  "js": "var a=document.querySelector('#menu-tab-ajustes');if(a)a.click()",
+  "t": 2500,
+  "shot": "5-ajustes"
+ },
+ {
+  "js": "var n=[].slice.call(document.querySelectorAll('body *')).filter(function(x){return x.textContent.trim()==='Ao vivo'&&x.getClientRects().length});var x=n[n.length-1];if(x)x.click();else console.log('FALHA nao achei Ao vivo')",
+  "t": 2500
+ },
+ {
+  "t": 1500
+ },
+ {
+  "key": 37,
+  "t": 1500,
+  "shot": "6-aovivo"
+ },
+ {
+  "js": "console.log((document.body.innerText.indexOf('Canal 2')>=0)?'OK canais':'FALHA canais')",
+  "t": 300
+ },
+ {
+  "js": "console.log((!document.querySelector('script[src*=polyfills]')||![].slice.call(document.querySelectorAll('style')).some(function(s){return s.textContent.indexOf('var(--')>=0}))?'OK variaveis de css':'FALHA variaveis de css')",
+  "t": 300
+ },
+ {
+  "js": "console.log('FIM DO TESTE')",
+  "t": 300
+ }
+]

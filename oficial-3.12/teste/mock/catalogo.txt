@@ -1,0 +1,599 @@
+canal: Band
+categoria: TV Aberta
+fonte: http://mock.invalid/stream1.m3u8
+
+canal: Canal 2
+categoria: TV Aberta
+fonte: http://mock.invalid/stream2.m3u8
+
+canal: Canal 3
+categoria: TV Aberta
+fonte: http://mock.invalid/stream3.m3u8
+
+canal: Canal 4
+categoria: TV Aberta
+fonte: http://mock.invalid/stream4.m3u8
+
+canal: Canal 5
+categoria: TV Aberta
+fonte: http://mock.invalid/stream5.m3u8
+
+canal: Canal 6
+categoria: TV Aberta
+fonte: http://mock.invalid/stream6.m3u8
+
+canal: Canal 7
+categoria: TV Aberta
+fonte: http://mock.invalid/stream7.m3u8
+
+canal: Canal 8
+categoria: TV Aberta
+fonte: http://mock.invalid/stream8.m3u8
+
+canal: Canal 9
+categoria: TV Aberta
+fonte: http://mock.invalid/stream9.m3u8
+
+canal: Canal 10
+categoria: TV Aberta
+fonte: http://mock.invalid/stream10.m3u8
+
+canal: Canal 11
+categoria: TV Aberta
+fonte: http://mock.invalid/stream11.m3u8
+
+canal: Canal 12
+categoria: TV Aberta
+fonte: http://mock.invalid/stream12.m3u8
+
+canal: Canal 13
+categoria: TV Aberta
+fonte: http://mock.invalid/stream13.m3u8
+
+canal: Canal 14
+categoria: TV Aberta
+fonte: http://mock.invalid/stream14.m3u8
+
+canal: Canal 15
+categoria: TV Aberta
+fonte: http://mock.invalid/stream15.m3u8
+
+canal: Canal 16
+categoria: TV Aberta
+fonte: http://mock.invalid/stream16.m3u8
+
+canal: Canal 17
+categoria: TV Aberta
+fonte: http://mock.invalid/stream17.m3u8
+
+canal: Canal 18
+categoria: TV Aberta
+fonte: http://mock.invalid/stream18.m3u8
+
+canal: Canal 19
+categoria: TV Aberta
+fonte: http://mock.invalid/stream19.m3u8
+
+canal: Canal 20
+categoria: TV Aberta
+fonte: http://mock.invalid/stream20.m3u8
+
+canal: Canal 21
+categoria: TV Aberta
+fonte: http://mock.invalid/stream21.m3u8
+
+canal: Canal 22
+categoria: TV Aberta
+fonte: http://mock.invalid/stream22.m3u8
+
+canal: Canal 23
+categoria: TV Aberta
+fonte: http://mock.invalid/stream23.m3u8
+
+canal: Canal 24
+categoria: TV Aberta
+fonte: http://mock.invalid/stream24.m3u8
+
+canal: Canal 25
+categoria: TV Aberta
+fonte: http://mock.invalid/stream25.m3u8
+
+canal: Canal 26
+categoria: TV Aberta
+fonte: http://mock.invalid/stream26.m3u8
+
+canal: Canal 27
+categoria: TV Aberta
+fonte: http://mock.invalid/stream27.m3u8
+
+canal: Canal 28
+categoria: TV Aberta
+fonte: http://mock.invalid/stream28.m3u8
+
+canal: Canal 29
+categoria: TV Aberta
+fonte: http://mock.invalid/stream29.m3u8
+
+canal: Canal 30
+categoria: TV Aberta
+fonte: http://mock.invalid/stream30.m3u8
+
+canal: Canal 31
+categoria: TV Aberta
+fonte: http://mock.invalid/stream31.m3u8
+
+canal: Canal 32
+categoria: TV Aberta
+fonte: http://mock.invalid/stream32.m3u8
+
+canal: Canal 33
+categoria: TV Aberta
+fonte: http://mock.invalid/stream33.m3u8
+
+canal: Canal 34
+categoria: TV Aberta
+fonte: http://mock.invalid/stream34.m3u8
+
+canal: Canal 35
+categoria: TV Aberta
+fonte: http://mock.invalid/stream35.m3u8
+
+canal: Canal 36
+categoria: TV Aberta
+fonte: http://mock.invalid/stream36.m3u8
+
+canal: Canal 37
+categoria: TV Aberta
+fonte: http://mock.invalid/stream37.m3u8
+
+canal: Canal 38
+categoria: TV Aberta
+fonte: http://mock.invalid/stream38.m3u8
+
+canal: Canal 39
+categoria: TV Aberta
+fonte: http://mock.invalid/stream39.m3u8
+
+canal: Canal 40
+categoria: TV Aberta
+fonte: http://mock.invalid/stream40.m3u8
+
+canal: Canal 41
+categoria: TV Aberta
+fonte: http://mock.invalid/stream41.m3u8
+
+canal: Canal 42
+categoria: TV Aberta
+fonte: http://mock.invalid/stream42.m3u8
+
+canal: Canal 43
+categoria: TV Aberta
+fonte: http://mock.invalid/stream43.m3u8
+
+canal: Canal 44
+categoria: TV Aberta
+fonte: http://mock.invalid/stream44.m3u8
+
+canal: Canal 45
+categoria: TV Aberta
+fonte: http://mock.invalid/stream45.m3u8
+
+canal: Canal 46
+categoria: TV Aberta
+fonte: http://mock.invalid/stream46.m3u8
+
+canal: Canal 47
+categoria: TV Aberta
+fonte: http://mock.invalid/stream47.m3u8
+
+canal: Canal 48
+categoria: TV Aberta
+fonte: http://mock.invalid/stream48.m3u8
+
+canal: Canal 49
+categoria: TV Aberta
+fonte: http://mock.invalid/stream49.m3u8
+
+canal: Canal 50
+categoria: TV Aberta
+fonte: http://mock.invalid/stream50.m3u8
+
+canal: Canal 51
+categoria: TV Aberta
+fonte: http://mock.invalid/stream51.m3u8
+
+canal: Canal 52
+categoria: TV Aberta
+fonte: http://mock.invalid/stream52.m3u8
+
+canal: Canal 53
+categoria: TV Aberta
+fonte: http://mock.invalid/stream53.m3u8
+
+canal: Canal 54
+categoria: TV Aberta
+fonte: http://mock.invalid/stream54.m3u8
+
+canal: Canal 55
+categoria: TV Aberta
+fonte: http://mock.invalid/stream55.m3u8
+
+canal: Canal 56
+categoria: TV Aberta
+fonte: http://mock.invalid/stream56.m3u8
+
+canal: Canal 57
+categoria: TV Aberta
+fonte: http://mock.invalid/stream57.m3u8
+
+canal: Canal 58
+categoria: TV Aberta
+fonte: http://mock.invalid/stream58.m3u8
+
+canal: Canal 59
+categoria: TV Aberta
+fonte: http://mock.invalid/stream59.m3u8
+
+canal: Canal 60
+categoria: TV Aberta
+fonte: http://mock.invalid/stream60.m3u8
+
+canal: Canal 61
+categoria: TV Aberta
+fonte: http://mock.invalid/stream61.m3u8
+
+canal: Canal 62
+categoria: TV Aberta
+fonte: http://mock.invalid/stream62.m3u8
+
+canal: Canal 63
+categoria: TV Aberta
+fonte: http://mock.invalid/stream63.m3u8
+
+canal: Canal 64
+categoria: TV Aberta
+fonte: http://mock.invalid/stream64.m3u8
+
+canal: Canal 65
+categoria: TV Aberta
+fonte: http://mock.invalid/stream65.m3u8
+
+canal: Canal 66
+categoria: TV Aberta
+fonte: http://mock.invalid/stream66.m3u8
+
+canal: Canal 67
+categoria: TV Aberta
+fonte: http://mock.invalid/stream67.m3u8
+
+canal: Canal 68
+categoria: TV Aberta
+fonte: http://mock.invalid/stream68.m3u8
+
+canal: Canal 69
+categoria: TV Aberta
+fonte: http://mock.invalid/stream69.m3u8
+
+canal: Canal 70
+categoria: TV Aberta
+fonte: http://mock.invalid/stream70.m3u8
+
+canal: Canal 71
+categoria: TV Aberta
+fonte: http://mock.invalid/stream71.m3u8
+
+canal: Canal 72
+categoria: TV Aberta
+fonte: http://mock.invalid/stream72.m3u8
+
+canal: Canal 73
+categoria: TV Aberta
+fonte: http://mock.invalid/stream73.m3u8
+
+canal: Canal 74
+categoria: TV Aberta
+fonte: http://mock.invalid/stream74.m3u8
+
+canal: Canal 75
+categoria: TV Aberta
+fonte: http://mock.invalid/stream75.m3u8
+
+canal: Canal 76
+categoria: TV Aberta
+fonte: http://mock.invalid/stream76.m3u8
+
+canal: Canal 77
+categoria: TV Aberta
+fonte: http://mock.invalid/stream77.m3u8
+
+canal: Canal 78
+categoria: TV Aberta
+fonte: http://mock.invalid/stream78.m3u8
+
+canal: Canal 79
+categoria: TV Aberta
+fonte: http://mock.invalid/stream79.m3u8
+
+canal: Canal 80
+categoria: TV Aberta
+fonte: http://mock.invalid/stream80.m3u8
+
+canal: Canal 81
+categoria: TV Aberta
+fonte: http://mock.invalid/stream81.m3u8
+
+canal: Canal 82
+categoria: TV Aberta
+fonte: http://mock.invalid/stream82.m3u8
+
+canal: Canal 83
+categoria: TV Aberta
+fonte: http://mock.invalid/stream83.m3u8
+
+canal: Canal 84
+categoria: TV Aberta
+fonte: http://mock.invalid/stream84.m3u8
+
+canal: Canal 85
+categoria: TV Aberta
+fonte: http://mock.invalid/stream85.m3u8
+
+canal: Canal 86
+categoria: TV Aberta
+fonte: http://mock.invalid/stream86.m3u8
+
+canal: Canal 87
+categoria: TV Aberta
+fonte: http://mock.invalid/stream87.m3u8
+
+canal: Canal 88
+categoria: TV Aberta
+fonte: http://mock.invalid/stream88.m3u8
+
+canal: Canal 89
+categoria: TV Aberta
+fonte: http://mock.invalid/stream89.m3u8
+
+canal: Canal 90
+categoria: TV Aberta
+fonte: http://mock.invalid/stream90.m3u8
+
+canal: Canal 91
+categoria: TV Aberta
+fonte: http://mock.invalid/stream91.m3u8
+
+canal: Canal 92
+categoria: TV Aberta
+fonte: http://mock.invalid/stream92.m3u8
+
+canal: Canal 93
+categoria: TV Aberta
+fonte: http://mock.invalid/stream93.m3u8
+
+canal: Canal 94
+categoria: TV Aberta
+fonte: http://mock.invalid/stream94.m3u8
+
+canal: Canal 95
+categoria: TV Aberta
+fonte: http://mock.invalid/stream95.m3u8
+
+canal: Canal 96
+categoria: TV Aberta
+fonte: http://mock.invalid/stream96.m3u8
+
+canal: Canal 97
+categoria: TV Aberta
+fonte: http://mock.invalid/stream97.m3u8
+
+canal: Canal 98
+categoria: TV Aberta
+fonte: http://mock.invalid/stream98.m3u8
+
+canal: Canal 99
+categoria: TV Aberta
+fonte: http://mock.invalid/stream99.m3u8
+
+canal: Canal 100
+categoria: TV Aberta
+fonte: http://mock.invalid/stream100.m3u8
+
+canal: Canal 101
+categoria: TV Aberta
+fonte: http://mock.invalid/stream101.m3u8
+
+canal: Canal 102
+categoria: TV Aberta
+fonte: http://mock.invalid/stream102.m3u8
+
+canal: Canal 103
+categoria: TV Aberta
+fonte: http://mock.invalid/stream103.m3u8
+
+canal: Canal 104
+categoria: TV Aberta
+fonte: http://mock.invalid/stream104.m3u8
+
+canal: Canal 105
+categoria: TV Aberta
+fonte: http://mock.invalid/stream105.m3u8
+
+canal: Canal 106
+categoria: TV Aberta
+fonte: http://mock.invalid/stream106.m3u8
+
+canal: Canal 107
+categoria: TV Aberta
+fonte: http://mock.invalid/stream107.m3u8
+
+canal: Canal 108
+categoria: TV Aberta
+fonte: http://mock.invalid/stream108.m3u8
+
+canal: Canal 109
+categoria: TV Aberta
+fonte: http://mock.invalid/stream109.m3u8
+
+canal: Canal 110
+categoria: TV Aberta
+fonte: http://mock.invalid/stream110.m3u8
+
+canal: Canal 111
+categoria: TV Aberta
+fonte: http://mock.invalid/stream111.m3u8
+
+canal: Canal 112
+categoria: TV Aberta
+fonte: http://mock.invalid/stream112.m3u8
+
+canal: Canal 113
+categoria: TV Aberta
+fonte: http://mock.invalid/stream113.m3u8
+
+canal: Canal 114
+categoria: TV Aberta
+fonte: http://mock.invalid/stream114.m3u8
+
+canal: Canal 115
+categoria: TV Aberta
+fonte: http://mock.invalid/stream115.m3u8
+
+canal: Canal 116
+categoria: TV Aberta
+fonte: http://mock.invalid/stream116.m3u8
+
+canal: Canal 117
+categoria: TV Aberta
+fonte: http://mock.invalid/stream117.m3u8
+
+canal: Canal 118
+categoria: TV Aberta
+fonte: http://mock.invalid/stream118.m3u8
+
+canal: Canal 119
+categoria: TV Aberta
+fonte: http://mock.invalid/stream119.m3u8
+
+canal: Canal 120
+categoria: TV Aberta
+fonte: http://mock.invalid/stream120.m3u8
+
+canal: Canal 121
+categoria: TV Aberta
+fonte: http://mock.invalid/stream121.m3u8
+
+canal: Canal 122
+categoria: TV Aberta
+fonte: http://mock.invalid/stream122.m3u8
+
+canal: Canal 123
+categoria: TV Aberta
+fonte: http://mock.invalid/stream123.m3u8
+
+canal: Canal 124
+categoria: TV Aberta
+fonte: http://mock.invalid/stream124.m3u8
+
+canal: Canal 125
+categoria: TV Aberta
+fonte: http://mock.invalid/stream125.m3u8
+
+canal: Canal 126
+categoria: TV Aberta
+fonte: http://mock.invalid/stream126.m3u8
+
+canal: Canal 127
+categoria: TV Aberta
+fonte: http://mock.invalid/stream127.m3u8
+
+canal: Canal 128
+categoria: TV Aberta
+fonte: http://mock.invalid/stream128.m3u8
+
+canal: Canal 129
+categoria: TV Aberta
+fonte: http://mock.invalid/stream129.m3u8
+
+canal: Canal 130
+categoria: TV Aberta
+fonte: http://mock.invalid/stream130.m3u8
+
+canal: Canal 131
+categoria: TV Aberta
+fonte: http://mock.invalid/stream131.m3u8
+
+canal: Canal 132
+categoria: TV Aberta
+fonte: http://mock.invalid/stream132.m3u8
+
+canal: Canal 133
+categoria: TV Aberta
+fonte: http://mock.invalid/stream133.m3u8
+
+canal: Canal 134
+categoria: TV Aberta
+fonte: http://mock.invalid/stream134.m3u8
+
+canal: Canal 135
+categoria: TV Aberta
+fonte: http://mock.invalid/stream135.m3u8
+
+canal: Canal 136
+categoria: TV Aberta
+fonte: http://mock.invalid/stream136.m3u8
+
+canal: Canal 137
+categoria: TV Aberta
+fonte: http://mock.invalid/stream137.m3u8
+
+canal: Canal 138
+categoria: TV Aberta
+fonte: http://mock.invalid/stream138.m3u8
+
+canal: Canal 139
+categoria: TV Aberta
+fonte: http://mock.invalid/stream139.m3u8
+
+canal: Canal 140
+categoria: TV Aberta
+fonte: http://mock.invalid/stream140.m3u8
+
+canal: Canal 141
+categoria: TV Aberta
+fonte: http://mock.invalid/stream141.m3u8
+
+canal: Canal 142
+categoria: TV Aberta
+fonte: http://mock.invalid/stream142.m3u8
+
+canal: Canal 143
+categoria: TV Aberta
+fonte: http://mock.invalid/stream143.m3u8
+
+canal: Canal 144
+categoria: TV Aberta
+fonte: http://mock.invalid/stream144.m3u8
+
+canal: Canal 145
+categoria: TV Aberta
+fonte: http://mock.invalid/stream145.m3u8
+
+canal: Canal 146
+categoria: TV Aberta
+fonte: http://mock.invalid/stream146.m3u8
+
+canal: Canal 147
+categoria: TV Aberta
+fonte: http://mock.invalid/stream147.m3u8
+
+canal: Canal 148
+categoria: TV Aberta
+fonte: http://mock.invalid/stream148.m3u8
+
+canal: Canal 149
+categoria: TV Aberta
+fonte: http://mock.invalid/stream149.m3u8
+
+canal: Canal 150
+categoria: TV Aberta
+fonte: http://mock.invalid/stream150.m3u8

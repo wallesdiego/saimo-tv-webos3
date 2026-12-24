@@ -21,3 +21,10 @@ O resultado sai em `dist/br.com.saimo.tv_webos35.ipk`. Ele usa o mesmo ID do ofi
 
 - Não instale a atualização oficial por cima: ela remove a camada. Rode o script de novo com o `.ipk` novo.
 - As melhorias do fork 3.5.11 (5 canais por vez, último canal, legendas, On Demand em lotes) ainda não estão nesta versão.
+
+## Teste e acompanhamento de versões
+
+- `teste/testar.sh pacote.ipk`: abre o pacote no Chromium 38, com listas de exemplo, percorre as telas e diz se passou (Ubuntu 24.04 x64).
+- `verificar-novidade.sh`: vê se o autor publicou algo novo, monta e testa. Compara com `versao.txt` (oficial) e `webos3.md5` (pacote do autor para LG antiga); atualize os dois depois de instalar a versão nova.
+
+O pacote `SaimoTV-LG-webOS3.ipk` do autor usa o mesmo ID do fork 3.5.11 (`br.com.saimo.tv.webos3`): instalar um substitui o outro.

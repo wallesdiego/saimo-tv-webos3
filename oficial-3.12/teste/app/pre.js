@@ -1,0 +1,5 @@
+window.addEventListener('error',function(e){console.log('ERRO '+(e.message||('recurso '+((e.target||{}).src||(e.target||{}).href)))+' @'+(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno+' '+((e.error&&e.error.stack)||'').split('\n').slice(1,3).join('|').slice(0,300));},true);
+window.addEventListener('unhandledrejection',function(e){console.log('REJ '+e.reason)});
+if(location.search.indexOf('prefs')>=0&&!localStorage.getItem('saimo_tv_prefs'))localStorage.setItem('saimo_tv_prefs',JSON.stringify({urlFilmes:'http://localhost:8765/mock/',urlCanais:'http://localhost:8765/mock/'}));
+try{ if(!localStorage.getItem('saimo_tv_cached_destaques'))localStorage.setItem('saimo_tv_cached_destaques',require('fs').readFileSync(__dirname+'/../mock/destaques.json','utf8')); }catch(e){console.log('pre '+e.message)}
+var _o=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(/themoviedb/.test(u))arguments[1]='http://localhost:8765/mock/tmdb.json';return _o.apply(this,arguments)};
