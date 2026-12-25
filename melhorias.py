@@ -74,10 +74,26 @@ correcao("aviso quando a legenda falha", [
      r'\1' + AV + r'"A legenda não carregou ("+(\3&&\3.message||\3)+")");', 1),
 ])
 
+# --- Sinopse: se a consulta falha ou o título não tem texto, a página ficava em "Carregando
+#     sinopse..." para sempre. Agora diz que não há sinopse.
+correcao("sinopse que nao existe ou falha", [
+    (r"(this\.mostrarCapa\((%s)\),)\2\.overview&&\(this\.synopsisEl\.textContent=\2\.overview\),(this\.renderBadges\(\2\))" % W,
+     r'\1this.synopsisEl.textContent=\2.overview||"Sinopse não disponível.",\3', 1),
+])
+
 # --- Sem aviso de atualização: instalar a oficial por cima tiraria estas correções
+#     (desde a 3.13 a consulta usa fetch em vez de XMLHttpRequest)
 correcao("sem aviso de atualizacao", [
-    (r"(function %s\(\)\{)(return new Promise\(function\(%s\)\{try\{var (%s)=new XMLHttpRequest\(\);\3\.open\(\"GET\",%s,!0\),\3\.timeout=15e3,\3\.setRequestHeader\(\"Accept\",\"application/vnd\.github\+json\"\))" % (W, W, W, W),
+    (r"(function %s\(\)\{)(return %s\(this,null,%s\(\)\.m\(function %s\(\)\{(?:(?!function ).){0,120}return %s\(\)\.w\(function\(%s\)\{(?:(?!function ).){0,120}return fetch\(%s,\{headers:\{Accept:\"application/vnd\.github\+json\"\}\}\))" % ((W,) * 7),
      r"\1return Promise.resolve(null);\2", 1),
+])
+
+# --- Desde a 3.13 o pacote oficial mostra "Esta TV usa outra versão" em navegador anterior ao 68 e
+#     não abre. Aqui a compatibilidade vem do polyfills.js, então o app pode seguir. Não ligamos
+#     SAIMO_LG_ANTIGA porque ela troca o endereço do serviço de rede para o do outro pacote.
+correcao("abrir em TV antiga", [
+    (r"(function %s\(\)\{)(if\(!/web0s\|webos/i\.test\(navigator\.userAgent\)\|\|window\.SAIMO_LG_ANTIGA\)return!1;)" % W,
+     r"\1return!1;\2", 1),
 ])
 
 open(sys.argv[2], "w", encoding="utf-8").write(src)

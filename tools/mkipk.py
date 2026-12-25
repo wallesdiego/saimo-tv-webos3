@@ -30,7 +30,20 @@ for root, ds, fs in os.walk(src):
     for f in sorted(fs):
         data = open(os.path.join(root, f), "rb").read(); total += len(data)
         ents.append(("./" + base + ("/" + rel if rel else "") + "/" + f, data))
-pi = json.dumps({"app": APPID, "id": APPID, "loc_name": info.get("title", APPID), "package_format_version": 2, "vendor": info.get("vendor", ""), "version": VER}, indent=4).encode()
+# Serviço de rede do autor (desde a 3.13): vai junto, sem nenhuma alteração
+servs, sbase = [], os.path.join(src, "..", "..", "services")
+for sid in sorted(os.listdir(sbase)) if os.path.isdir(sbase) else []:
+    servs.append(sid)
+    for root, ds, fs in os.walk(os.path.join(sbase, sid)):
+        ds.sort()
+        rel = "usr/palm/services/" + os.path.relpath(root, sbase).replace(os.sep, "/")
+        adddir(rel)
+        for f in sorted(fs):
+            data = open(os.path.join(root, f), "rb").read(); total += len(data)
+            ents.append(("./" + rel + "/" + f, data))
+pinfo = {"app": APPID, "id": APPID, "loc_name": info.get("title", APPID), "package_format_version": 2, "vendor": info.get("vendor", ""), "version": VER}
+if servs: pinfo["services"] = servs
+pi = json.dumps(pinfo, indent=4).encode()
 adddir(pkgd); ents.append(("./" + pkgd + "/packageinfo.json", pi)); total += len(pi)
 control = ("Package: %s\nVersion: %s\nSection: misc\nPriority: optional\nArchitecture: all\nInstalled-Size: %d\nMaintainer: N/A <nobody@example.com>\nDescription: This is a webOS application.\nwebOS-Package-Format-Version: 2\nwebOS-Packager-Version: x.y.x\n" % (APPID, VER, (total+1023)//1024)).encode()
 members = [("debian-binary", b"2.0\n"), ("control.tar.gz", mk_tgz([("./", None), ("./control", control)])), ("data.tar.gz", mk_tgz([("./", None)] + ents))]
