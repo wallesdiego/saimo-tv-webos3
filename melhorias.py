@@ -82,10 +82,11 @@ correcao("sinopse que nao existe ou falha", [
 ])
 
 # --- Sem aviso de atualização: instalar a oficial por cima tiraria estas correções
-#     (desde a 3.13 a consulta usa fetch em vez de XMLHttpRequest)
+#     Desliga só a consulta automática (15 s após abrir e a cada 12 h). Desde a 3.17 há também um
+#     botão nos ajustes para conferir na hora, e ele continua funcionando.
 correcao("sem aviso de atualizacao", [
-    (r"(function %s\(\)\{)(return %s\(this,null,%s\(\)\.m\(function %s\(\)\{(?:(?!function ).){0,120}return %s\(\)\.w\(function\(%s\)\{(?:(?!function ).){0,120}return fetch\(%s,\{headers:\{Accept:\"application/vnd\.github\+json\"\}\}\))" % ((W,) * 7),
-     r"\1return Promise.resolve(null);\2", 1),
+    (r"(function %s\(\)\{)(setTimeout\(function\(\)\{(%s)\(\)\.catch\(function\(\)\{\}\);\},15e3\),setInterval\(function\(\)\{\3\(\)\.catch\(function\(\)\{\}\);\},12\*3600\*1e3\);\})" % (W, W),
+     r"\1return;\2", 1),
 ])
 
 # --- Desde a 3.13 o pacote oficial mostra "Esta TV usa outra versão" em navegador anterior ao 68 e
