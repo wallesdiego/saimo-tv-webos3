@@ -1,0 +1,22 @@
+[
+ {
+  "js": "var n=[].slice.call(document.querySelectorAll('body *')).filter(function(x){return x.textContent.trim()==='Entrar sem login'&&x.getClientRects().length});if(n.length)n[n.length-1].click()",
+  "t": 2500
+ },
+ {
+  "js": "var f=[].slice.call(document.querySelectorAll('#screen-home .tv-card.wide')).slice(0,4).map(function(x){return x.querySelector('.tv-card-title').textContent+(x.querySelector('.tv-selo')?'*':'')}).join(',');console.log(f==='Canal 3*,Canal 7,Canal 120,Canal 130'?'OK fileira certa antes da lista completa':'FALHA fileira certa antes da lista completa: '+f)",
+  "t": 300
+ },
+ {
+  "t": 7000,
+  "shot": "16-historico-reaberto"
+ },
+ {
+  "js": "var f=[].slice.call(document.querySelectorAll('#screen-home .tv-card.wide')).slice(0,4).map(function(x){return x.querySelector('.tv-card-title').textContent+(x.querySelector('.tv-selo')?'*':'')}).join(',');console.log(f==='Canal 3*,Canal 7,Canal 120,Canal 130'?'OK fileira certa depois da lista completa':'FALHA fileira certa depois da lista completa: '+f)",
+  "t": 300
+ },
+ {
+  "js": "console.log('FIM DO TESTE')",
+  "t": 300
+ }
+]

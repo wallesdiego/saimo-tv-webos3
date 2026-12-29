@@ -989,3 +989,72 @@
     } catch (e) {}
   };
 })();
+
+/* Usado por melhorias.py: histórico de canais para a fileira "Ao vivo agora".
+   Guarda { nome: { n: vezes, t: última vez } } por perfil, só na TV. */
+(function () {
+  "use strict";
+  var CHAVE = "saimo_tv_canais_usados", MAX = 40, relogio = null;
+  function adulto(c) { return /adult|\+18|18\+|xxx/i.test(String(c.category)); }
+  function ler() {
+    try {
+      var d = JSON.parse(localStorage.getItem(CHAVE) || "null");
+      if (d && typeof d === "object") return d;
+    } catch (e) {}
+    // Primeira vez: começa pelos canais que já tocaram nesta TV (o app guarda a fonte de cada um).
+    d = {};
+    try {
+      Object.keys(JSON.parse(localStorage.getItem("saimo_tv_fonte_canal") || "{}") || {}).slice(-12)
+        .forEach(function (nome, i) { d[nome] = { n: 0, t: i }; });
+    } catch (e) {}
+    gravar(d);
+    return d;
+  }
+  function gravar(d) { try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch (e) {} }
+  function nomes(d) {
+    return Object.keys(d).sort(function (a, b) { return (d[b].n - d[a].n) || (d[b].t - d[a].t); });
+  }
+  var H = window.__saimoCanais = {
+    ESPERA: 60000,       // só conta depois de 1 min no canal, para não contar quem só passou por ele
+    REPETE: 30 * 60000,  // reconexão ou volta rápida ao mesmo canal não conta de novo
+    // o canal começou a tocar; atual() devolve o canal aberto agora (ou nada, fora do Ao vivo)
+    tocando: function (canal, atual) {
+      clearTimeout(relogio);
+      if (adulto(canal)) return;
+      relogio = setTimeout(function () {
+        var c = atual();
+        if (!c || c.name !== canal.name) return;
+        var d = ler(), u = d[canal.name] || { n: 0, t: 0 }, agora = Date.now();
+        if (u.n && Math.abs(agora - u.t) < H.REPETE) return;
+        d[canal.name] = { n: u.n + 1, t: agora };
+        var novo = {};
+        // o canal de agora fica sempre, mesmo com a lista cheia, senão nunca passaria de 1
+        nomes(d).filter(function (x) { return x !== canal.name; }).slice(0, MAX - 1).concat(canal.name)
+          .forEach(function (x) { novo[x] = d[x]; });
+        gravar(novo);
+      }, H.ESPERA);
+    },
+    // último canal, depois os mais usados, depois os que o app já mostrava
+    ordenar: function (todos, padrao, ultimo) {
+      try {
+        var por = {}, saida = [];
+        todos.forEach(function (c) { if (!por.hasOwnProperty(c.name)) por[c.name] = c; });
+        [ultimo].concat(nomes(ler())).forEach(function (n) {
+          var c = n && por.hasOwnProperty(n) ? por[n] : null;
+          if (c && !adulto(c) && saida.indexOf(c) < 0) saida.push(c);
+        });
+        padrao.forEach(function (c) { if (saida.indexOf(c) < 0) saida.push(c); });
+        return saida.slice(0, 16);
+      } catch (e) { return padrao; }
+    },
+    // o app guarda só os 100 primeiros canais: junta os usados, para a fileira já abrir certa
+    guardar: function (todos, primeiros, ultimo) {
+      try {
+        var d = ler();
+        return primeiros.concat(todos.slice(primeiros.length).filter(function (c) {
+          return c.name === ultimo || d.hasOwnProperty(c.name);
+        }).slice(0, MAX));
+      } catch (e) { return primeiros; }
+    }
+  };
+})();

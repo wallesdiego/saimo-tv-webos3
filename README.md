@@ -1,6 +1,6 @@
 # Saimo TV para LG com webOS 3.5
 
-Faz o app oficial **Saimo TV** abrir em TVs LG antigas com **webOS 3.5**, como a UJ6300. Última versão testada e em uso: **3.17.1** (revisão r6).
+Faz o app oficial **Saimo TV** abrir em TVs LG antigas com **webOS 3.5**, como a UJ6300. Última versão testada e em uso: **3.17.1** (revisão r7).
 
 O navegador interno dessas TVs (Chromium 38) não tem várias funções que o app usa. Da 3.13 à 3.17.0, o pacote oficial mostrava "Esta TV usa outra versão do Saimo TV" e não abria nelas. Desde a 3.17.1 ele traz uma camada própria (`compat.js`) e abre, mas no nosso teste a página do filme ainda fica parada em "Carregando sinopse". Este projeto usa uma camada de compatibilidade própria e corrige alguns defeitos da interface. A parte do app que baixa e lê as listas não é alterada.
 
@@ -19,11 +19,12 @@ Também dá para instalar pelo webOS Dev Manager. O pacote usa o mesmo ID do ofi
 
 - `polyfills.js` (novo): funções que faltam no Chromium 38, variáveis de CSS (`var(--x)`) trocadas pelos valores, e fundos em tela cheia escondidos para ficar mais leve.
 - `index.html`: carrega o `polyfills.js` antes do app. A camada do autor (`compat.js`) é retirada, para não rodarem duas juntas.
-- `appinfo.json`: só o título, que mostra a versão e a revisão (ex.: "Saimo TV 3.17 r6 (webOS 3.5)").
+- `appinfo.json`: só o título, que mostra a versão e a revisão (ex.: "Saimo TV 3.17 r7 (webOS 3.5)").
 - Serviço de rede do autor (desde a 3.13): vai junto, sem alteração. Ele ajuda TVs antigas a abrir endereços que o navegador delas recusa.
 - `saimo-tv.js`: recebe as correções de `melhorias.py`:
   - **Ao vivo:** 5 canais por vez, em vez de 3.
   - **Último canal:** o app guarda só 100 canais e, se o último não estava entre eles, abria o primeiro e apagava a escolha. Agora espera a lista completa.
+  - **Início, "Ao vivo agora":** primeiro o último canal aberto (selo ÚLTIMO), depois os mais usados, depois o que o app já mostrava. Um canal conta como usado depois de 1 minuto tocando; voltar a ele em menos de 30 minutos não conta de novo. O histórico fica só na TV, separado por perfil, e canais adultos não entram.
   - **Legendas:** o texto aparece sobre o vídeo, e uma legenda que falha mostra o motivo.
   - **Sinopse:** quando o título não tem sinopse ou a consulta falha, aparece "Sinopse não disponível." em vez de ficar em "Carregando sinopse". A página do filme, que travava no Chromium 38, é corrigida pelo `polyfills.js`.
   - **TV antiga:** a trava "Esta TV usa outra versão" é desligada nas versões que a têm (3.13 a 3.17.0).
@@ -33,7 +34,7 @@ As correções procuram a forma do código, não os nomes, para continuar valend
 
 ## Teste e versões novas
 
-- `teste/testar.sh pacote.ipk`: abre o pacote no Chromium 38 com listas de exemplo, percorre as telas, confere o último canal, os 5 canais e a legenda num filme de exemplo, e diz se passou (Ubuntu 24.04 x64).
+- `teste/testar.sh pacote.ipk`: abre o pacote no Chromium 38 com listas de exemplo, percorre as telas, confere o último canal, os 5 canais, a ordem do "Ao vivo agora" e a legenda num filme de exemplo, e diz se passou (Ubuntu 24.04 x64).
 - `verificar-novidade.sh`: vê se o autor publicou algo novo, monta e testa. Compara com `versao.txt` (oficial) e `webos3.md5` (pacote do autor para LG antiga). Atualize os dois depois de instalar a versão nova.
 
 ## Estrutura

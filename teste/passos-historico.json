@@ -1,0 +1,47 @@
+[
+ {
+  "js": "var n=[].slice.call(document.querySelectorAll('body *')).filter(function(x){return x.textContent.trim()==='Entrar sem login'&&x.getClientRects().length});if(n.length)n[n.length-1].click()",
+  "t": 2500
+ },
+ {
+  "t": 2500,
+  "shot": "14-historico"
+ },
+ {
+  "js": "var f=[].slice.call(document.querySelectorAll('#screen-home .tv-card.wide')).slice(0,5).map(function(x){return x.querySelector('.tv-card-title').textContent+(x.querySelector('.tv-selo')?'*':'')}).join(',');console.log(f==='Canal 140*,Canal 7,Canal 120,Canal 130,Band'?'OK ultimo canal e mais usados no inicio':'FALHA ultimo canal e mais usados no inicio: '+f)",
+  "t": 300
+ },
+ {
+  "js": "var x=[].slice.call(document.querySelectorAll('#screen-home .tv-card.wide'));console.log(x.length>=8?'OK fileira cheia':'FALHA fileira cheia: '+x.length)",
+  "t": 300
+ },
+ {
+  "js": "window.__saimoCanais.ESPERA=1000;var x=[].slice.call(document.querySelectorAll('#screen-home .tv-card.wide')).filter(function(c){return c.querySelector('.tv-card-title').textContent==='Canal 7'})[0];x.click()",
+  "t": 4000
+ },
+ {
+  "js": "var d=JSON.parse(localStorage.getItem('saimo_tv_canais_usados'));console.log(d['Canal 7'].n===9?'OK canal que nao abre nao conta':'FALHA canal que nao abre nao conta')",
+  "t": 300
+ },
+ {
+  "js": "var l=[].slice.call(document.querySelectorAll('#menu-tab-home,#menu-tab-inicio'));if(l[0])l[0].click();else console.log('FALHA nao achei Inicio')",
+  "t": 2500
+ },
+ {
+  "js": "var f=[].slice.call(document.querySelectorAll('#screen-home .tv-card.wide')).slice(0,3).map(function(x){return x.querySelector('.tv-card-title').textContent+(x.querySelector('.tv-selo')?'*':'')}).join(',');console.log(f==='Canal 7*,Canal 120,Canal 130'?'OK fileira muda ao voltar':'FALHA fileira muda ao voltar: '+f)",
+  "t": 300
+ },
+ {
+  "js": "var x=[].slice.call(document.querySelectorAll('#screen-home .tv-card.wide')).filter(function(c){return c.querySelector('.tv-card-title').textContent==='Canal 3'})[0];if(x)x.click();else console.log('FALHA nao achei Canal 3')",
+  "t": 8000,
+  "shot": "15-canal-tocando"
+ },
+ {
+  "js": "var d=JSON.parse(localStorage.getItem('saimo_tv_canais_usados'));console.log(d['Canal 3']&&d['Canal 3'].n===1?'OK canal que toca conta uma vez':'FALHA canal que toca conta uma vez '+JSON.stringify(d))",
+  "t": 300
+ },
+ {
+  "js": "console.log('FIM DO TESTE')",
+  "t": 300
+ }
+]

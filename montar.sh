@@ -33,7 +33,7 @@ if os.path.exists(app + "/compat.js"):
 open(p, "w", encoding="utf-8").write(s)
 p = app + "/appinfo.json"
 i = json.load(open(p, encoding="utf-8"))
-REVISAO = 6  # aumente quando mudar polyfills.js ou melhorias.py: aparece no nome do app na TV
+REVISAO = 7  # aumente quando mudar polyfills.js ou melhorias.py: aparece no nome do app na TV
 i["title"] = "Saimo TV %s r%d (webOS 3.5)" % (".".join(i["version"].split(".")[:2]), REVISAO)
 json.dump(i, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 PY

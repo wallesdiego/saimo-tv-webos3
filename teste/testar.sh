@@ -31,8 +31,8 @@ sleep 1; kill -0 $SRV 2>/dev/null || { echo "A porta 8765 está ocupada."; exit 
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY
 export LD_LIBRARY_PATH="$NAV" OUT NOME=t
 RUIM=0; : > "$OUT/log.txt"
-rodada() { # nome, passos, parâmetros
-  export PASSOS="$(cat "$AQUI/$2")" URL_T="http://localhost:8765/app/index.html?prefs$3" XDG_CONFIG_HOME="$TMP/cfg-$1"
+rodada() { # nome, passos, parâmetros, dados do app (padrão: o nome)
+  export PASSOS="$(cat "$AQUI/$2")" URL_T="http://localhost:8765/app/index.html?prefs$3" XDG_CONFIG_HOME="$TMP/cfg-${4:-$1}"
   timeout 150 xvfb-run -a -s "-screen 0 1920x1080x24" "$NAV/atom" "$AQUI/app" --no-sandbox --host-rules="MAP * 127.0.0.1:1, EXCLUDE localhost" > "$OUT/log-$1.txt" 2>&1
   echo "-- $1"; cat "$OUT/log-$1.txt" >> "$OUT/log.txt"
   sed -nE 's/.*"((OK|FALHA|ERRO|REJ|ERR-TESTE|CRASH|PEDIU)[^"]*)".*/\1/p' "$OUT/log-$1.txt" | grep -v '^ERRO recurso'
@@ -45,5 +45,7 @@ rodada telas passos.json ""
 if [ -f "$TMP/www/app/polyfills.js" ]; then
   rodada melhorias passos-melhorias.json "&melhorias"
   rodada direto passos-direto.json "&melhorias&direto"
+  rodada historico passos-historico.json "&melhorias&historico"
+  rodada reabrir passos-reabrir.json "&melhorias&historico&lenta" historico
 fi
 [ "$RUIM" = 0 ] && echo "TESTE PASSOU. Capturas em $OUT" || { echo "TESTE FALHOU ($RUIM problema(s)). Log em $OUT/log.txt"; exit 1; }

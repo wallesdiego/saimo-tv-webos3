@@ -8,7 +8,7 @@ fonte: http://mock.invalid/stream2.m3u8
 
 canal: Canal 3
 categoria: TV Aberta
-fonte: http://mock.invalid/stream3.m3u8
+fonte: http://localhost:8765/mock/filme.webm
 
 canal: Canal 4
 categoria: TV Aberta

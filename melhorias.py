@@ -27,6 +27,9 @@ def correcao(nome, trocas):
 
 W = r"[\w$]+"
 
+def nome_de(padrao):
+    return re.search(padrao, src).group(1)
+
 # --- Ao vivo: 5 canais por vez (antes 3), com linhas, logos e textos menores
 def css(sel, a, b):
     return (re.escape(sel + "{") + r"([^}]*?)" + re.escape(a), lambda m: sel + "{" + m.group(1) + b, 1)
@@ -51,6 +54,21 @@ correcao("abrir no ultimo canal", [
      r'this.__esperandoUltimo=!1;\1.currentChannel=\4||\1.channels[0];}', 1),
     (r"var (%s)=(%s)\.channels\.length;if\(\2\.channels=(%s),\2\.currentChannel\)\{(.{0,200}?)\}\2\.currentScreen===\"live\"&&\((%s)\.drawer\.isOpen\(\)&&\5\.drawer\.open\(\2\.channels,\2\.currentChannel\),\1===0&&!\2\.currentChannel&&\5\.tuneDefaultChannel\(\)\);" % (W, W, W, W),
      r'var \1=\2.channels.length;if(\5.__listaCompleta=!0,\2.channels=\3,\2.currentChannel){\4}\2.currentScreen==="live"&&((\1===0||\5.__esperandoUltimo)&&!\2.currentChannel&&\5.tuneDefaultChannel(),\5.drawer.isOpen()&&\5.drawer.open(\2.channels,\2.currentChannel));', 1),
+])
+
+# --- Início, "Ao vivo agora": primeiro o último canal, depois os mais usados, depois o que já
+#     aparecia. O histórico fica em window.__saimoCanais (polyfills.js), separado por perfil.
+correcao("ultimo canal e mais usados no inicio", [
+    (r"(new Set\(\[[^\]]*?\"saimo_tv_ultimo_canal\")", r'\1,"saimo_tv_canais_usados"', 1),
+    (r"(clearInterval\((%s)\.vigia\),\2\.confirmada=!0,)(.{0,120}?\.setFonteCanal\((%s)\.name,)" % (W, W),
+     r'\1window.__saimoCanais.tocando(\4,function(){return __ESTADO__.currentScreen==="live"&&__ESTADO__.currentChannel;}),\3', 1),
+    (r"(var (%s)=(%s)\.filter\(function\((%s)\)\{return (%s)\.has\(\4\.name\)\|\|\4\.category\.includes\(\"Aberta\"\)\|\|\4\.category\.includes\(\"Esporte\"\);\}\)\.slice\(0,16\);.{0,160}?)var (%s)=\2\.map\(function\((%s)\)\{(.{0,120}?)title:\7\.name," % ((W,) * 6),
+     r'\1var __ult=__PREFS__.getPrefs().ultimoCanal;\2=window.__saimoCanais.ordenar(\3,\2,__ult);var \6=\2.map(function(\7){\8title:\7.name,badge:\7.name===__ult?"ÚLTIMO":void 0,', 1),
+    (r"var (%s)=(%s)\.slice\(0,100\);localStorage\.setItem\(this\.CACHED_CHANNELS_KEY," % (W, W),
+     r'var \1=window.__saimoCanais.guardar(\2,\2.slice(0,100),this.getPrefs().ultimoCanal);localStorage.setItem(this.CACHED_CHANNELS_KEY,', 1),
+    # nomes do estado do app e das preferências, tirados do próprio código
+    (r"__ESTADO__", lambda m: nome_de(r"(%s)\.currentScreen===\"live\"&&" % W), 2),
+    (r"__PREFS__", lambda m: nome_de(r"(%s)\.savePrefs\(\{ultimoCanal:" % W), 1),
 ])
 
 # --- Legenda externa: a caixa vai direto na página, acima do vídeo (dentro da tela do player
