@@ -1,6 +1,6 @@
 # Saimo TV para LG com webOS 3.5
 
-Faz o app oficial **Saimo TV** abrir em TVs LG antigas com **webOS 3.5**, como a UJ6300. Última versão preparada: **3.17.1** (revisão r6).
+Faz o app oficial **Saimo TV** abrir em TVs LG antigas com **webOS 3.5**, como a UJ6300. Última versão testada e em uso: **3.17.1** (revisão r6).
 
 O navegador interno dessas TVs (Chromium 38) não tem várias funções que o app usa. Da 3.13 à 3.17.0, o pacote oficial mostrava "Esta TV usa outra versão do Saimo TV" e não abria nelas. Desde a 3.17.1 ele traz uma camada própria (`compat.js`) e abre, mas no nosso teste a página do filme ainda fica parada em "Carregando sinopse". Este projeto usa uma camada de compatibilidade própria e corrige alguns defeitos da interface. A parte do app que baixa e lê as listas não é alterada.
 
