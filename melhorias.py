@@ -89,10 +89,11 @@ correcao("sem aviso de atualizacao", [
      r"\1return;\2", 1),
 ])
 
-# --- Desde a 3.13 o pacote oficial mostra "Esta TV usa outra versão" em navegador anterior ao 68 e
-#     não abre. Aqui a compatibilidade vem do polyfills.js, então o app pode seguir. Não ligamos
+# --- Da 3.13 à 3.17.0 o pacote oficial mostrava "Esta TV usa outra versão" em navegador anterior ao 68 e
+#     não abria. Aqui a compatibilidade vem do polyfills.js, então o app pode seguir. Não ligamos
 #     SAIMO_LG_ANTIGA porque ela troca o endereço do serviço de rede para o do outro pacote.
-correcao("abrir em TV antiga", [
+#     A 3.17.1 tirou essa trava; a correção só é usada se ela voltar.
+if "Esta TV usa outra vers" in src: correcao("abrir em TV antiga", [
     (r"(function %s\(\)\{)(if\(!/web0s\|webos/i\.test\(navigator\.userAgent\)\|\|window\.SAIMO_LG_ANTIGA\)return!1;)" % W,
      r"\1return!1;\2", 1),
 ])
