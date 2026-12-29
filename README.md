@@ -1,6 +1,8 @@
 # Saimo TV para LG com webOS 3.5
 
-Faz o app oficial **Saimo TV 3.12.0** abrir em TVs LG antigas com **webOS 3.5**, como a UJ6300. O navegador interno delas (Chromium 38) não tem várias funções que o app usa, e o pacote oficial quebra logo na abertura. Este projeto acrescenta a camada de compatibilidade que falta e corrige alguns defeitos da interface. A parte do app que baixa e lê as listas não é alterada.
+Faz o app oficial **Saimo TV** abrir em TVs LG antigas com **webOS 3.5**, como a UJ6300. Última versão testada e em uso: **3.17.0** (revisão r5).
+
+O navegador interno dessas TVs (Chromium 38) não tem várias funções que o app usa. Além disso, desde a 3.13 o pacote oficial mostra "Esta TV usa outra versão do Saimo TV" e não abre nelas. Este projeto acrescenta a camada de compatibilidade que falta e corrige alguns defeitos da interface. A parte do app que baixa e lê as listas não é alterada.
 
 Projeto não oficial, mantido para uso próprio. O app e o conteúdo são do Saimo TV. O `.ipk` do app **não** está neste repositório: baixe com o autor, em [SaimoTV/saimo-downloads](https://github.com/SaimoTV/saimo-downloads/releases).
 
@@ -17,12 +19,15 @@ Também dá para instalar pelo webOS Dev Manager. O pacote usa o mesmo ID do ofi
 
 - `polyfills.js` (novo): funções que faltam no Chromium 38, variáveis de CSS (`var(--x)`) trocadas pelos valores, e fundos em tela cheia escondidos para ficar mais leve.
 - `index.html`: carrega o `polyfills.js` antes do app.
-- `appinfo.json`: só o título.
+- `appinfo.json`: só o título, que mostra a versão e a revisão (ex.: "Saimo TV 3.17 r5 (webOS 3.5)").
+- Serviço de rede do autor (desde a 3.13): vai junto, sem alteração. Ele ajuda TVs antigas a abrir endereços que o navegador delas recusa.
 - `saimo-tv.js`: recebe as correções de `melhorias.py`:
   - **Ao vivo:** 5 canais por vez, em vez de 3.
   - **Último canal:** o app guarda só 100 canais e, se o último não estava entre eles, abria o primeiro e apagava a escolha. Agora espera a lista completa.
   - **Legendas:** o texto aparece sobre o vídeo, e uma legenda que falha mostra o motivo.
-  - **Atualização:** o aviso de versão nova foi desligado.
+  - **Sinopse:** quando o título não tem sinopse ou a consulta falha, aparece "Sinopse não disponível." em vez de ficar em "Carregando sinopse". A página do filme, que travava no Chromium 38, é corrigida pelo `polyfills.js`.
+  - **TV antiga:** a trava "Esta TV usa outra versão" foi desligada.
+  - **Atualização:** o aviso automático de versão nova foi desligado.
 
 As correções procuram a forma do código, não os nomes, para continuar valendo nas próximas versões. Se uma não encaixar, `montar.sh` avisa `MELHORIA NAO APLICADA`, as outras seguem e o teste reprova o pacote.
 
@@ -43,6 +48,6 @@ As correções procuram a forma do código, não os nomes, para continuar valend
 | `tools/` | Empacotador `.ipk` |
 | [`fork-3.5.11/`](fork-3.5.11/) | Versão anterior: fork otimizado da 3.5.11, com os `.ipk` prontos |
 
-As otimizações do On Demand do fork 3.5.11 (cards em lotes, capas sob demanda) ainda não estão na 3.12.
+As otimizações do On Demand do fork 3.5.11 (cards em lotes, capas sob demanda) não foram trazidas para este projeto.
 
-O pacote `SaimoTV-LG-webOS3.ipk` do autor usa o mesmo ID do fork 3.5.11 (`br.com.saimo.tv.webos3`): instalar um substitui o outro.
+O pacote `SaimoTV-LG-webOS3.ipk` do autor usa o mesmo ID do fork 3.5.11 (`br.com.saimo.tv.webos3`): instalar um substitui o outro. Ele não tem as correções daqui e, no nosso teste da 3.17.0, a página do filme ainda ficava parada em "Carregando sinopse".
